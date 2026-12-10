@@ -108,7 +108,14 @@
     });
     laden();
     setInterval(laden, NEU_LADEN_MIN * 60 * 1000);
-    /* Einmal am Tag frisch laden, falls die Seite selbst geändert wurde */
-    setTimeout(function () { location.reload(); }, 6 * 3600 * 1000);
+    /* Vollbild ohne Adressleiste: einmal irgendwo auf die Statistik tippen (Browser erlauben Vollbild nur nach einem Tippen).
+       Kein automatisches Neuladen der Seite, sonst wäre das Vollbild wieder weg; die Zahlen kommen trotzdem alle 10 Minuten. */
+    var vollbild = function (e) {
+      if (e && e.target && e.target.closest && e.target.closest('#bs-maske')) return;
+      var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+      if (f && !(document.fullscreenElement || document.webkitFullscreenElement)) { try { var r = f.call(d); if (r && r.catch) r.catch(function () {}); } catch (x) { /* nicht erlaubt */ } }
+    };
+    document.addEventListener('click', vollbild);
+    document.addEventListener('touchend', vollbild);
   });
 })();
