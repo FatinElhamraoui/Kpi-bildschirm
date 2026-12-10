@@ -101,7 +101,7 @@
     var f = el('bs-form');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = el('bs-pw-feld').value;
+      var v = el('bs-pw-feld').value.trim();
       if (!env) { el('bs-maske-text').textContent = 'Die Zahlen sind noch nicht geladen.'; return; }
       el('bs-maske-text').textContent = 'prüfe …';
       versuchen(v).catch(function () { el('bs-maske-text').textContent = 'Das Passwort stimmt nicht.'; });

@@ -24,7 +24,7 @@ CSS = """
 KOPF = ('<meta name="robots" content="noindex,nofollow"><style>' + CSS + '</style><script>\n' + core + '\n' + anz + '\n</script>')
 MASKE = ('<div id="bs-maske" role="dialog" aria-modal="true" aria-labelledby="bs-maske-t"><form id="bs-form">'
          '<h1 id="bs-maske-t">KPI-Bildschirm</h1><p id="bs-maske-text">Zahlen werden geladen …</p>'
-         '<input id="bs-pw-feld" type="password" autocomplete="current-password" aria-label="Passwort">'
+         '<input id="bs-pw-feld" type="password" autocomplete="off" aria-label="Passwort">'
          '<button type="submit">Anzeigen</button></form></div><div id="bs-stand" role="status"></div>\n')
 ersetze('<meta charset=utf8>', '<meta charset=utf8>' + KOPF)
 ersetze('<title>Customer Happiness Hub</title>', '<title>KPI-Bildschirm</title>')

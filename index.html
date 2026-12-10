@@ -203,7 +203,7 @@ function bsSha256(bytes) {
     var f = el('bs-form');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = el('bs-pw-feld').value;
+      var v = el('bs-pw-feld').value.trim();
       if (!env) { el('bs-maske-text').textContent = 'Die Zahlen sind noch nicht geladen.'; return; }
       el('bs-maske-text').textContent = 'prüfe …';
       versuchen(v).catch(function () { el('bs-maske-text').textContent = 'Das Passwort stimmt nicht.'; });
@@ -1244,7 +1244,7 @@ html.is-leinwand, html.is-leinwand body { overflow: hidden; }
 .st-leinwand .st-bereit li { grid-template-columns: minmax(0, 1fr) 172px 112px; }
 .st-leinwand .st-graf li { grid-template-columns: minmax(0, 1fr) 66px 110px; }
 </style>
-<div id="bs-maske" role="dialog" aria-modal="true" aria-labelledby="bs-maske-t"><form id="bs-form"><h1 id="bs-maske-t">KPI-Bildschirm</h1><p id="bs-maske-text">Zahlen werden geladen …</p><input id="bs-pw-feld" type="password" autocomplete="current-password" aria-label="Passwort"><button type="submit">Anzeigen</button></form></div><div id="bs-stand" role="status"></div>
+<div id="bs-maske" role="dialog" aria-modal="true" aria-labelledby="bs-maske-t"><form id="bs-form"><h1 id="bs-maske-t">KPI-Bildschirm</h1><p id="bs-maske-text">Zahlen werden geladen …</p><input id="bs-pw-feld" type="password" autocomplete="off" aria-label="Passwort"><button type="submit">Anzeigen</button></form></div><div id="bs-stand" role="status"></div>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
